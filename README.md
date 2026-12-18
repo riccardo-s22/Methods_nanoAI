@@ -114,14 +114,14 @@ above included), so `supp_fig2_auc/` belongs to revised Figure S3A–E.
 | Figure S6A | Supp. Fig. 5a | `02_geneformer_in_silico_screen/figures/umap_all_celltypes_expression.py` (gene-expression UMAP) | `results/02_geneformer_in_silico_screen/umap/` — only with `--with-project-tree` |
 | Figure S6B | Supp. Fig. 5b | `02_geneformer_in_silico_screen/figures/umap_excit_ft.py` (FT CLS embeddings) | `results/02_geneformer_in_silico_screen/umap/` — only with `--with-project-tree` |
 | Figure S6C–E | Supp. Fig. 5, metric panels | `02_geneformer_in_silico_screen/figures/make_suppfig5_model_metrics.py` | `results/02_geneformer_in_silico_screen/figures/suppfig5_metrics__*.{svg,png}` |
-| Figure S6F–H | new in revision | `05_revision_analyses/R2.16_check.py`, `R2.27_check.py` (F), `R2.26_check.py` (G, H) | `results/05_revision_analyses/`; needs the Geneformer project tree (`GF_WORK`) |
+| Figure S6F–H | new in revision | `05_revision_analyses/R2.16_figure.py`, `R2.27_figure.py` (F), `R2.26_figure.py` (G, H) | `results/05_revision_analyses/`; needs the Geneformer project tree (`GF_WORK`) |
 | Figure S7 | Supp. Fig. 6 | `02_geneformer_in_silico_screen/04_pathway_enrichment/excit_pathway_heatmap_FT.py`, `excit_pathway_heatmap_MT.py` | `results/02_geneformer_in_silico_screen/pathway_heatmap/excit_pathway_enrichment_heatmap_{FT,MT}.png` and the two source matrices |
-| Figure S8 | new in revision | `05_revision_analyses/r2_13_agematch.py`, `r2_13_permcheck.py`, then `R2.13_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` |
-| Figure S9 | new in revision | `05_revision_analyses/r2_14_lodo.py`, `r2_14_drugs_tbi.py`, then `R2.14_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` |
-| Figure S10 | new in revision | `05_revision_analyses/r2_12_dge.py`, `r2_12_cmap.py`, `r2_12_compare.py`, `r2_12_sensitivity.py`, then `R2.12_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` and internet (Enrichr) |
+| Figure S8 | new in revision | `05_revision_analyses/r2_13_agematch.py`, `r2_13_stratum_permutation.py`, then `R2.13_figure.py` | `results/05_revision_analyses/`; needs `GF_WORK` |
+| Figure S9 | new in revision | `05_revision_analyses/r2_14_lodo.py`, `r2_14_drugs_tbi.py`, then `R2.14_figure.py` | `results/05_revision_analyses/`; needs `GF_WORK` |
+| Figure S10 | new in revision | `05_revision_analyses/r2_12_dge.py`, `r2_12_cmap.py`, `r2_12_compare.py`, `r2_12_sensitivity.py`, then `R2.12_figure.py` | `results/05_revision_analyses/`; needs `GF_WORK` and internet (Enrichr) |
 | Figure S11 | Supp. Fig. 7 | `04_drug_response_prediction/exp3_perm_power.py` | `results/04_drug_response_prediction/exp3_3H_perm_power.png`; `svg/exp3_3H_perm_power__panel_{a,b}.svg` |
 | Figure S12 | Supp. Fig. 8 | `04_drug_response_prediction/exp3_drug_axis.py` | `results/04_drug_response_prediction/exp3_3H_drug_axis.png`; `svg/exp3_3H_drug_axis__panel_{a,b}.svg` |
-| Figure S13 | new in revision | `05_revision_analyses/R2.22_check.py` | `results/05_revision_analyses/`; needs the 6 h read (`EXP3_DIR`) |
+| Figure S13 | new in revision | `05_revision_analyses/R2.22_figure.py` | `results/05_revision_analyses/`; needs the 6 h read (`EXP3_DIR`) |
 | Figure S14 | Supp. Fig. 9 | no script — GraphPad bar charts from western-blot densitometry | — |
 | Figure S15A | Supp. Fig. 10a | no script — GraphPad | — |
 | Figure S15B, S15C | Supp. Fig. 10b–c | `04_drug_response_prediction/figures/plot_wb_swcnt_corr.py` | `results/04_drug_response_prediction/figures/wb_swcnt_corr/` — only with `EXP3_WB_XLSX` (workbook not in `data/`) |

@@ -1,6 +1,6 @@
 """Reproduce Fig. S5G–H, donor-disjoint outer test set of the FT model.
 
-Usage: python R2.26_check.py [Geneformer_TBI directory]
+Usage: python R2.26_figure.py [Geneformer_TBI directory]
 Requires Python 3, PyArrow, NumPy, Matplotlib. The saved UMAP used all nuclei.
 PCA is fitted de novo on outer test embeddings only, with no label inputs.
 """

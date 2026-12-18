@@ -15,12 +15,18 @@ not in `data/` and were not rerun here.
 |---|---|---|
 | Figure S1 | `R1.7_plot.py` (writes `R1.7_spectral_differences.csv`), then `R2.3_plot.py` | first blast experiment (`EXP1_DIR`, with `tbi/` and `tbi_24/`) |
 | Figure S3F–H | `xexp_permtest.py` (writes `xexp_perm.json`, `xexp_perm_nulls.npz`), `xexp_replicate.py` (writes `xexp_results.json`), then `make_fig_R4.py`; loader `xexp_load.py`, style `rc_style.py` | `EXP1_DIR`; `EXP3_DIR` with the 3 h and 6 h reads |
-| Figure S6F–H | `R2.16_check.py` (C–E), `R2.27_check.py` (F), `R2.26_check.py` (G, H) | Geneformer project tree (`GF_WORK`): held-out predictions, labelled datasets, cell embeddings, sample metadata, evaluation log |
-| Figure S8 | `r2_13_agematch.py`, `r2_13_permcheck.py`, then `R2.13_check.py` | `GF_WORK` (stage-01 AnnData, cell embeddings, state embeddings, sample metadata); `donor_table.tsv` in the output folder |
-| Figure S9 | `r2_14_lodo.py`, `r2_14_drugs_tbi.py`, then `R2.14_check.py`; helper `fast_ranksums.py` | `GF_WORK` (tokenized dataset, perturbation chunks and tables); `eligible_tokens.csv`, `background_symbols.txt` and `donor_table.tsv` in the output folder; internet (Enrichr) |
-| Figure S10 | `r2_12_dge.py`, `r2_12_cmap.py`, `r2_12_compare.py`, `r2_12_sensitivity.py`, `r2_12_welchcheck.py`, then `R2.12_check.py` | `GF_WORK` (stage-01 AnnData); `r2_12_threshold_sweep.tsv` in the output folder; internet (Enrichr) |
-| Figure S13 | `R2.22_check.py` | `EXP3_DIR` with the 3 h and 6 h reads and `exp3_{3,6}H_chirality_peak_features.csv` |
+| Figure S6F–H | `R2.16_figure.py` (C–E), `R2.27_figure.py` (F), `R2.26_figure.py` (G, H) | Geneformer project tree (`GF_WORK`): held-out predictions, labelled datasets, cell embeddings, sample metadata, evaluation log |
+| Figure S8 | `r2_13_agematch.py`, `r2_13_stratum_permutation.py`, then `R2.13_figure.py` | `GF_WORK` (stage-01 AnnData, cell embeddings, state embeddings, sample metadata); `donor_table.tsv` in the output folder |
+| Figure S9 | `r2_14_lodo.py`, `r2_14_drugs_tbi.py`, then `R2.14_figure.py`; helper `fast_ranksums.py` | `GF_WORK` (tokenized dataset, perturbation chunks and tables); `eligible_tokens.csv`, `background_symbols.txt` and `donor_table.tsv` in the output folder; internet (Enrichr) |
+| Figure S10 | `r2_12_dge.py`, `r2_12_cmap.py`, `r2_12_compare.py`, `r2_12_sensitivity.py`, `r2_12_welch_permutation.py`, then `R2.12_figure.py` | `GF_WORK` (stage-01 AnnData); `r2_12_threshold_sweep.tsv` in the output folder; internet (Enrichr) |
+| Figure S13 | `R2.22_figure.py` | `EXP3_DIR` with the 3 h and 6 h reads and `exp3_{3,6}H_chirality_peak_features.csv` |
 | Figure S16 | `R2.1_analysis.py` | none |
+
+Every script here computes a reported result or draws a panel; none is a verification-only or
+document-editing script. `r2_12_welch_permutation.py` gives the 454-allocation comparison of the
+Welch test and `r2_13_stratum_permutation.py` the exact permutation p value of the later-injury
+group, both quoted in the STAR Methods. The `R2.*_figure.py` scripts draw the panels and assert
+that their inputs agree with the saved tables before drawing.
 
 The file names carry the reviewer-comment numbers the analyses were written for (R2.12 is
 reviewer 2, comment 12).
@@ -35,7 +41,7 @@ reviewer 2, comment 12).
 | `EXP3_DIR` | `data/04_drug_response_prediction/spectra` | drug experiment; `data/` holds the 3 h read only |
 | `GF_WORK` | `work/Geneformer_TBI` | project tree of the fine-tuned Geneformer pipeline, as in section 02 |
 
-`R2.13_check.py`, `R2.16_check.py`, `R2.26_check.py` and `R2.27_check.py` also accept the
+`R2.13_figure.py`, `R2.16_figure.py`, `R2.26_figure.py` and `R2.27_figure.py` also accept the
 Geneformer directory as their first argument, as in the as-run versions.
 
 ## What is not here
@@ -50,6 +56,6 @@ Geneformer directory as their first argument, as in the as-run versions.
   direct output.
 - `r2_14_lodo.py` and `r2_14_drugs_tbi.py` import `perturb_safeguards` from
   `02_geneformer_in_silico_screen/03_in_silico_perturbation/ft_excitatory/`.
-- `R2.27_check.py` and `R2.26_check.py` need PyArrow, `R2.27_check.py` also PyMuPDF; the
+- `R2.27_figure.py` and `R2.26_figure.py` need PyArrow, `R2.27_figure.py` also PyMuPDF; the
   `r2_12_*` and `r2_13_*` scripts need anndata and gseapy. PyArrow, PyMuPDF and anndata are not in
   `envs/spectral.yml`.
