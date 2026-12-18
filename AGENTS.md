@@ -13,8 +13,13 @@ directories (`01_` to `04_`) hold the original analysis scripts, `data/` holds t
 `reproduce.sh` reruns everything that can run on a CPU machine. The scripts are the as-run
 analysis code with only their paths made portable; the as-run version is commit `2f6dd48`.
 
-Figure numbers used here are the repository's: section 02 / "Fig. 2" is the Geneformer figure
-(manuscript Figure 3), section 03 / "Fig. 3" is the protein corona figure (manuscript Figure 2).
+Figure numbers: the "Panel" column of the table under "Regenerate one figure or panel" uses the
+numbering of the revised manuscript (Figures 1 to 4, Figures S1 to S16), and its second column
+gives the number in the original submission. Everything else in this manual, and every directory,
+script, step and output name, keeps the original-submission numbers ("Fig. 2a", "Supp. Fig. 7",
+`supp_fig2_auc/`, `make_suppfig4_*`): there, section 02 / "Fig. 2" is the Geneformer figure
+(revised Figure 3) and section 03 / "Fig. 3" is the protein corona figure (revised Figure 2).
+`05_revision_analyses/` holds the analyses added in revision; they are not part of `reproduce.sh`.
 
 ## Setup
 
@@ -83,33 +88,41 @@ slow rows they are the step times of the final full run. The runners take the in
 `PYTHON`; the rows that call `python3` directly use the `python3` on `PATH`, so activate the
 environment first or write `"$ENVDIR/bin/python"` in place of `python3`.
 
-| Panel | Command | Output | Time |
-|---|---|---|---|
-| Fig. 1a, 1b | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_analysis2_24h'` | `exp2_24h_sham_tbi.png`; `svg/exp2_24h/exp2_24h_sham_tbi__panel_*.svg` | 3 min |
-| Fig. 1c | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mixes_24h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mix_intermediate_24h'` | `exp2_24h_dose_drivers.png`, `exp2_24h_mix_intermediate.png`; `svg/exp2_24h/` | 13 s |
-| Fig. 1d | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_classifier_compare_24h'` | `exp2_24h_classifier_dose_compare.png`; `svg/exp2_24h/` | 7 min |
-| Fig. 2a | no runnable script: `figures/mt_cls_umap_RECONSTRUCTED.py` needs the MT checkpoint, which does not exist | none | |
-| Fig. 2b | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'crossmodel' && bash 02_geneformer_in_silico_screen/run_section.sh --only 'make_fig2_panelB'` | `drug_repurpose/crossmodel_consensus.tsv`; `figures/Figure2b_crossmodel_consensus.{svg,png}` | 2 s |
-| Fig. 3 | `bash 03_protein_corona_proteomics/run_section.sh` | `figures/`, `TBI_blast_proteomics_results.xlsx`, `summary.json` | 2 to 5 min |
-| Fig. 4a | no script: experimental timeline | none | |
-| Fig. 4b | `python3 04_drug_response_prediction/exp3_drug_axis.py` | `exp3_3H_drug_axis.png` | 4 s |
-| Fig. 4b as SVG | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 shared/make_svg.py 04_drug_response_prediction/exp3_drug_axis.py 04_drug_response_prediction/svg EXP3_TP=3H` | `svg/exp3_3H_drug_axis__{full,panel_a,panel_b}.svg` | 5 s |
-| Fig. 4c | no script: representative western blots | none | |
-| Fig. 4d-f | no script: GraphPad bar charts of day-7 densitometry | none | |
-| Fig. 4g | `python3 04_drug_response_prediction/exp3_3H_organoid_score.py` (scores only; the scatter was assembled outside any script) | `exp3_3H_organoid_scores.csv` | 2 s |
-| Supp. Fig. 1 | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_analysis2_2h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mix_intermediate_2h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_dose_pca_figs_2h'` | `exp2_2h_sham_tbi.png` (a, b), `exp2_2h_mix_intermediate.png` (c), `exp2_2h_decision_dose_response.png` (d); `svg/exp2_2h/` | 4 min |
-| Supp. Fig. 2 | `bash 01_swcnt_blast_classification/run_section.sh --only 'make_supp_auc'` | `supp_fig2_auc/supp_auc_results.json`, `supp_auc_blast_vs_sham.{svg,pdf,png}` | 41 min |
-| Supp. Fig. 3 | `EXP2_PEAKFEATS_DIR=/path/to/folder bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_chirality_classify$'` (the folder must hold `exp2_{2h,24h}_peakfeats.npz`, which are not in `data/`; without the variable the step prints SKIP) | `supp_fig3_chirality/exp2_chirality.{png,svg}`, `exp2_chirality_results.txt` | 6 s |
-| Supp. Fig. 4 | `bash 01_swcnt_blast_classification/run_section.sh --only 'make_suppfig4'` (the Gaussian version prints SKIP unless `EXP2_PEAKFEATS_DIR` is set as for Supp. Fig. 3) | `supp_fig4_dilution/suppfig4_dilution_readouts.{svg,png,tif}`; with the variable also `suppfig4_gaussian_readouts.{svg,png,tif}` | 6 s |
-| Supp. Fig. 5a, 5b | `bash 02_geneformer_in_silico_screen/run_section.sh --with-project-tree --only 'umap'` (prints SKIP unless the stage-01 AnnData and the FT embedding cache are under `GF_WORK`) | `umap/` | under 1 s when skipped |
-| Supp. Fig. 5, metric panels | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'make_suppfig5_model_metrics'` | `figures/suppfig5_metrics__*.{svg,png}` | 2 s |
-| Supp. Fig. 6 | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'excit_pathway_heatmap_[FM]T'` | `pathway_heatmap/excit_pathway_enrichment_heatmap_{FT,MT}.png`, `excit_pathway_enrichment_matrix_{FT,MT}.tsv` | 5 s |
-| Supp. Fig. 7 | `MPLBACKEND=Agg python3 04_drug_response_prediction/exp3_perm_power.py` | `exp3_3H_perm_power.png` | 32 to 47 min |
-| Supp. Fig. 7 as SVG | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 shared/make_svg.py 04_drug_response_prediction/exp3_perm_power.py 04_drug_response_prediction/svg EXP3_TP=3H` (runs the script again; also the `exp3_perm_power__svg` step of a full section 04 run) | `svg/exp3_3H_perm_power__{full,panel_a,panel_b}.svg` | 31 min |
-| Supp. Fig. 8 | same two commands as Fig. 4b | `exp3_3H_drug_axis.png`; `svg/exp3_3H_drug_axis__panel_{a,b}.svg` | |
-| Supp. Fig. 9 | no script: GraphPad bar charts from western-blot densitometry | none | |
-| Supp. Fig. 10a | no script: GraphPad | none | |
-| Supp. Fig. 10b-c | `EXP3_WB_XLSX=/path/to/corr_wb_swcnt.xlsx python3 04_drug_response_prediction/figures/plot_wb_swcnt_corr.py` (the workbook is not in `data/`; without it the script exits 1 with "missing input") | `figures/wb_swcnt_corr/wb_swcnt_corr__{full,panel_a_NfL,panel_b_NfH}.svg` | 4 s |
+| Panel | Original submission | Command | Output | Time |
+|---|---|---|---|---|
+| Figure 1B, 1C | Fig. 1a, 1b | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_analysis2_24h'` | `exp2_24h_sham_tbi.png`; `svg/exp2_24h/exp2_24h_sham_tbi__panel_*.svg` | 3 min |
+| Figure 1D | Fig. 1c | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mixes_24h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mix_intermediate_24h'` | `exp2_24h_dose_drivers.png`, `exp2_24h_mix_intermediate.png`; `svg/exp2_24h/` | 13 s |
+| Figure 1E | Fig. 1d | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_classifier_compare_24h'` | `exp2_24h_classifier_dose_compare.png`; `svg/exp2_24h/` | 7 min |
+| Figure 2A–C | Fig. 3 | `bash 03_protein_corona_proteomics/run_section.sh` | `figures/`, `TBI_blast_proteomics_results.xlsx`, `summary.json` | 2 to 5 min |
+| Figure 3A | Fig. 2a | no runnable script: `figures/mt_cls_umap_RECONSTRUCTED.py` needs the MT checkpoint, which does not exist | none | |
+| Figure 3B | Fig. 2b | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'crossmodel' && bash 02_geneformer_in_silico_screen/run_section.sh --only 'make_fig2_panelB'` | `drug_repurpose/crossmodel_consensus.tsv`; `figures/Figure2b_crossmodel_consensus.{svg,png}` | 2 s |
+| Figure 4A | Fig. 4a | no script: experimental timeline | none | |
+| Figure 4B | Fig. 4b | `python3 04_drug_response_prediction/exp3_drug_axis.py` | `exp3_3H_drug_axis.png` | 4 s |
+| Figure 4B as SVG | Fig. 4b | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 shared/make_svg.py 04_drug_response_prediction/exp3_drug_axis.py 04_drug_response_prediction/svg EXP3_TP=3H` | `svg/exp3_3H_drug_axis__{full,panel_a,panel_b}.svg` | 5 s |
+| Figure 4C | Fig. 4c | no script: representative western blots | none | |
+| Figure 4D–F | Fig. 4d–f | no script: GraphPad bar charts of day-7 densitometry | none | |
+| Figure 4G | Fig. 4g | `python3 04_drug_response_prediction/exp3_3H_organoid_score.py` (scores only; the scatter was assembled outside any script) | `exp3_3H_organoid_scores.csv` | 2 s |
+| Figure S1 | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/R1.7_plot.py`, then `R2.3_plot.py` | `results/05_revision_analyses/`; needs `EXP1_DIR` (first blast experiment, not in `data/`) | not run |
+| Figure S2 | Supp. Fig. 1 | `bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_analysis2_2h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_mix_intermediate_2h' && bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_dose_pca_figs_2h'` | `exp2_2h_sham_tbi.png` (a, b), `exp2_2h_mix_intermediate.png` (c), `exp2_2h_decision_dose_response.png` (d); `svg/exp2_2h/` | 4 min |
+| Figure S3A–E | Supp. Fig. 2 | `bash 01_swcnt_blast_classification/run_section.sh --only 'make_supp_auc'` | `supp_fig2_auc/supp_auc_results.json`, `supp_auc_blast_vs_sham.{svg,pdf,png}` | 41 min |
+| Figure S3F–H | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/xexp_permtest.py`, `xexp_replicate.py`, then `make_fig_R4.py` | `results/05_revision_analyses/`; needs `EXP1_DIR` and the 6 h read (`EXP3_DIR`) | not run |
+| Figure S4 | Supp. Fig. 3 | `EXP2_PEAKFEATS_DIR=/path/to/folder bash 01_swcnt_blast_classification/run_section.sh --only 'exp2_chirality_classify$'` (the folder must hold `exp2_{2h,24h}_peakfeats.npz`, which are not in `data/`; without the variable the step prints SKIP) | `supp_fig3_chirality/exp2_chirality.{png,svg}`, `exp2_chirality_results.txt` | 6 s |
+| Figure S5 | Supp. Fig. 4 | `bash 01_swcnt_blast_classification/run_section.sh --only 'make_suppfig4'` (the Gaussian version prints SKIP unless `EXP2_PEAKFEATS_DIR` is set as for Supp. Fig. 3) | `supp_fig4_dilution/suppfig4_dilution_readouts.{svg,png,tif}`; with the variable also `suppfig4_gaussian_readouts.{svg,png,tif}` | 6 s |
+| Figure S6A, S6B | Supp. Fig. 5a, 5b | `bash 02_geneformer_in_silico_screen/run_section.sh --with-project-tree --only 'umap'` (prints SKIP unless the stage-01 AnnData and the FT embedding cache are under `GF_WORK`) | `umap/` | under 1 s when skipped |
+| Figure S6C–E | Supp. Fig. 5, metric panels | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'make_suppfig5_model_metrics'` | `figures/suppfig5_metrics__*.{svg,png}` | 2 s |
+| Figure S6F–H | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/R2.16_check.py`, `R2.27_check.py` (F), `R2.26_check.py` (G, H) | `results/05_revision_analyses/`; needs the Geneformer project tree (`GF_WORK`) | not run |
+| Figure S7 | Supp. Fig. 6 | `bash 02_geneformer_in_silico_screen/run_section.sh --only 'excit_pathway_heatmap_[FM]T'` | `pathway_heatmap/excit_pathway_enrichment_heatmap_{FT,MT}.png`, `excit_pathway_enrichment_matrix_{FT,MT}.tsv` | 5 s |
+| Figure S8 | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/r2_13_agematch.py`, `r2_13_permcheck.py`, then `R2.13_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` | not run |
+| Figure S9 | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/r2_14_lodo.py`, `r2_14_drugs_tbi.py`, then `R2.14_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` | not run |
+| Figure S10 | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/r2_12_dge.py`, `r2_12_cmap.py`, `r2_12_compare.py`, `r2_12_sensitivity.py`, then `R2.12_check.py` | `results/05_revision_analyses/`; needs `GF_WORK` and internet (Enrichr) | not run |
+| Figure S11 | Supp. Fig. 7 | `MPLBACKEND=Agg python3 04_drug_response_prediction/exp3_perm_power.py` | `exp3_3H_perm_power.png` | 32 to 47 min |
+| Figure S11 as SVG | Supp. Fig. 7 | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 shared/make_svg.py 04_drug_response_prediction/exp3_perm_power.py 04_drug_response_prediction/svg EXP3_TP=3H` (runs the script again; also the `exp3_perm_power__svg` step of a full section 04 run) | `svg/exp3_3H_perm_power__{full,panel_a,panel_b}.svg` | 31 min |
+| Figure S12 | Supp. Fig. 8 | same two commands as Fig. 4b | `exp3_3H_drug_axis.png`; `svg/exp3_3H_drug_axis__panel_{a,b}.svg` | |
+| Figure S13 | new in revision | see [`05_revision_analyses/README.md`](05_revision_analyses/README.md): `05_revision_analyses/R2.22_check.py` | `results/05_revision_analyses/`; needs the 6 h read (`EXP3_DIR`) | not run |
+| Figure S14 | Supp. Fig. 9 | no script: GraphPad bar charts from western-blot densitometry | none | |
+| Figure S15A | Supp. Fig. 10a | no script: GraphPad | none | |
+| Figure S15B, S15C | Supp. Fig. 10b–c | `EXP3_WB_XLSX=/path/to/corr_wb_swcnt.xlsx python3 04_drug_response_prediction/figures/plot_wb_swcnt_corr.py` (the workbook is not in `data/`; without it the script exits 1 with "missing input") | `figures/wb_swcnt_corr/wb_swcnt_corr__{full,panel_a_NfL,panel_b_NfH}.svg` | 4 s |
+| Figure S16 | new in revision | `python3 05_revision_analyses/R2.1_analysis.py` | `results/05_revision_analyses/R2.1_reference_scores.pdf`, `R2.1_well_scores.csv` | 4 s |
 
 The statistics quoted in the paper are printed to `results/<section>/logs/<step>.log` by the same
 commands (direct `python3` commands print them to the terminal instead);
